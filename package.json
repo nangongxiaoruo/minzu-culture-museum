@@ -1,0 +1,39 @@
+{
+  "name": "minzu-culture-museum",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs && tailwindcss -i src/client/tailwind.css -o public/tailwind.css --minify",
+    "start": "node --disable-warning=ExperimentalWarning dist/main.js",
+    "dev": "npm run build && node --disable-warning=ExperimentalWarning dist/main.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/api.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@angular/common": "20.3.0",
+    "@angular/compiler": "20.3.0",
+    "@angular/core": "20.3.0",
+    "@angular/platform-browser": "20.3.0",
+    "@angular/router": "20.3.0",
+    "@nestjs/common": "11.1.6",
+    "@nestjs/core": "11.1.6",
+    "@nestjs/platform-express": "11.1.6",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.14.2",
+    "express": "5.1.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "zone.js": "0.15.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "@types/express": "5.0.3",
+    "@types/node": "22.18.0",
+    "esbuild": "0.25.10",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.2"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

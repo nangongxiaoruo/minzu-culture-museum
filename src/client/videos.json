@@ -1,0 +1,26 @@
+[
+  {
+    "id": "miaofestival",
+    "name": "苗族",
+    "title": "雷山鼓藏节",
+    "description": "贵州雷山南猛村鼓藏节，芦笙场上的节庆队伍。",
+    "file": "/assets/video/miaofestival.mp4",
+    "poster": "/assets/video/miaofestival.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%B4%B5%E5%B7%9E%E8%8B%97%E6%97%8F%E9%9D%92%E5%B9%B4%E5%A6%82%E4%BD%95%E7%9B%B8%E4%BA%B2%EF%BC%9F%E8%BF%99%E5%9C%BA%E4%BC%A0%E6%89%BF%E8%87%B3%E4%BB%8A%E7%9A%84%E2%80%9C%E7%9B%B8%E4%BA%B2%E5%A4%A7%E4%BC%9A%E2%80%9D%E7%BB%99%E5%87%BA%E7%AD%94%E6%A1%88_(2024).webm",
+    "author": "中国新闻社",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "id": "dali",
+    "name": "白族",
+    "title": "大理三月街",
+    "description": "云南大理三月街民族节赛马与会场。",
+    "file": "/assets/video/dali.mp4",
+    "poster": "/assets/video/dali.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Traditional_horse_race_held_at_%27Third_Month_Fair%27_in_Yunnan.webm",
+    "author": "China News Service",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  }
+]
