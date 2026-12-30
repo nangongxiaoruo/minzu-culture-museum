@@ -6,6 +6,18 @@ Web 课程期末全栈项目。游客可以查找民族索引和文化专题。�
 
 首页「节庆现场」会循环播放本地文化短片，可暂停或手动切换。相关民族详情页可单独播放视频。短片、图片来源及授权见 public/assets/CREDITS.md。
 
+## 开发与协作
+
+首次运行请看下方 Windows 启动说明。以下文档在项目完善阶段补充，供组员和 AI 编程助手共同使用。
+
+| 想了解什么 | 从这里开始 |
+| --- | --- |
+| 接手任务前需要注意什么 | [AGENTS.md 开发规范](AGENTS.md) |
+| 各角色能做什么，怎样算完成 | [需求与验收条件](docs/PRD.md) |
+| 页面、接口和数据库如何配合 | [架构与请求流程](docs/ARCHITECTURE.md) |
+| 哪些功能还需要补测 | [任务清单](docs/TASKS.md) |
+| 如何运行集成测试和手动验收 | [测试指南](docs/TESTING.md) |
+
 ## 前端样式
 
 项目使用 Angular 和 Tailwind CSS 4。首页和民族索引的卡片网格在 591px、901px 两个断点切换为两列、三列。分类筛选、游戏选项、视频控制和管理页也使用 Tailwind 布局。组件模板见 src/client/main.ts，工具类以 tw: 开头。
@@ -41,10 +53,11 @@ npm start
 
 ## 路由与 API
 
-页面路径：`/`、`/ethnic-groups`、`/ethnic-groups/:id`、`/my/favorites`、`/my/notes`、`/admin/ethnic-groups`。关键词、分类和页码保存在查询参数中，可复制链接。Express 对前端路由提供 HTML 入口，Angular Router 再解析页面。
+页面路径：`/`、`/ethnic-groups`、`/ethnic-groups/:id`、`/quiz`、`/login`、`/register`、`/my/favorites`、`/my/notes`、`/admin/ethnic-groups`。关键词、分类和页码保存在查询参数中，可复制链接。Express 对前端路由提供 HTML 入口，Angular Router 再解析页面。
 
 | 方法 | 资源 | 访问权限 |
 | --- | --- | --- |
+| GET | /api/health | 所有人 |
 | GET | /api/ethnic-groups?q=扎染&page=1 | 所有人 |
 | GET | /api/ethnic-groups/:id | 所有人 |
 | POST | /api/users | 注册 |
