@@ -40,3 +40,11 @@
 ```sh
 git log --diff-filter=A --oneline -- docs/AI-DEVLOG.md
 ```
+
+## 2027-01-01 项目讲解视频
+
+**[P11](PROMPTS.md#p11) · 用户提供原始屏幕录像，要求在仓库内建立专门目录。**
+
+AI 将原片复制到 [videos 目录](../videos/minzu-culture-museum-demo.mp4)，在 README.md 添加下载入口。文件超过普通 Git 单文件限制，.gitattributes 仅对 videos 目录下的 MP4 使用 Git LFS。同步更新本日志和 PROMPTS.md。
+
+用 Get-FileHash 核对了原片和副本，SHA-256 与 Git LFS 指针一致，大小为 137795101 字节。没有剪辑或转码，未逐帧检查画面。本次未改应用代码，未重跑应用测试。可用 `git log --oneline --grep=P11` 查询提交。

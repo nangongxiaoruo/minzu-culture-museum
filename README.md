@@ -6,6 +6,10 @@ Web 课程期末全栈项目。游客可以查找民族索引和文化专题。�
 
 首页「节庆现场」会循环播放本地文化短片，可暂停或手动切换。相关民族详情页可单独播放视频。短片、图片来源及授权见 public/assets/CREDITS.md。
 
+**项目讲解视频**　[查看或下载 MP4（131.4 MiB）](videos/minzu-culture-museum-demo.mp4) · [视频目录](videos/)
+
+在 GitHub 文件页点击 **Download raw file** 即可下载原片。本地克隆后若只看到几行文本，请安装 [Git LFS](https://git-lfs.com/)，在仓库根目录执行 `git lfs install` 和 `git lfs pull`。观看讲解无需启动展馆。
+
 ## 开发与协作
 
 首次运行请看下方 Windows 启动说明。以下文档在项目完善阶段补充，供组员和 AI 编程助手共同使用。
