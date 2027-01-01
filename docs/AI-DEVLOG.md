@@ -48,3 +48,11 @@ git log --diff-filter=A --oneline -- docs/AI-DEVLOG.md
 AI 将原片复制到 [videos 目录](../videos/minzu-culture-museum-demo.mp4)，在 README.md 添加下载入口。文件超过普通 Git 单文件限制，.gitattributes 仅对 videos 目录下的 MP4 使用 Git LFS。同步更新本日志和 PROMPTS.md。
 
 用 Get-FileHash 核对了原片和副本，SHA-256 与 Git LFS 指针一致，大小为 137795101 字节。没有剪辑或转码，未逐帧检查画面。本次未改应用代码，未重跑应用测试。可用 `git log --oneline --grep=P11` 查询提交。
+
+## 2027-01-01 注册和登录反馈
+
+**[P12](PROMPTS.md#p12) · 用户报告注册后登录提示账号或密码不正确，再次注册受阻。**
+
+AI 用临时数据库复现了注册密码末尾有空格而登录时省略空格导致的 401，无法据此确定原账号的原因。修改 src/client/main.ts 和 src/server/main.ts，增加密码确认与显示、账号首尾空格处理、重名引导和登录身份复核。旧密码仍按原值验证。保留同名唯一约束，不覆盖用户记录。
+
+更新 tests/api.test.mjs、README.md、docs/TESTING.md 和两份开发记录。npm run build 和 npm test 通过。Edge 使用临时账号验证了错误提示、重新登录、页面刷新和第二个账号注册。在 375 像素宽度验证了注册后返回专题，模拟身份查询仍为游客时检查了提示。未使用原用户账号，也未修改实际数据库。可用 git log --oneline --grep=P12 查找提交。

@@ -8,7 +8,7 @@ import {
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min, MinLength, Matches } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import { DatabaseSync } from 'node:sqlite';
 import { spawn } from 'node:child_process';
 import { createHash, randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
@@ -24,6 +24,7 @@ type User = { id: number; username: string; role: 'member' | 'admin' };
 type SessionRequest = Request & { user?: User };
 
 class Credentials {
+  @Transform(({value})=>typeof value==='string'?value.trim():value)
   @IsString() @Matches(/^[a-zA-Z0-9_]{3,24}$/, {message:'账号需为 3–24 位字母、数字或下划线'}) username!: string;
   @IsString() @MinLength(8,{message:'密码至少需要 8 个字符'}) @MaxLength(72) password!: string;
 }
@@ -177,7 +178,7 @@ class SessionController {
   login(@Body() dto:Credentials,@Req() req:Request,@Res({passthrough:true}) res:Response) {
     const row=this.store.db.prepare('SELECT id,username,role,password FROM users WHERE username=?').get(dto.username);
     const valid=verifyPassword(dto.password,String(row?.password??dummyPassword));
-    if(!row || !valid) throw new UnauthorizedException('账号或密码不正确');
+    if(!row || !valid) throw new UnauthorizedException('账号或密码不正确。请检查密码大小写、首尾空格，并确认使用注册时的展馆数据库。');
     const token=randomBytes(32).toString('hex');
     const current=tokenOf(req);
     if(current) this.store.db.prepare('DELETE FROM sessions WHERE token=?').run(hash(current));
@@ -199,8 +200,9 @@ class UserController {
   constructor(private store:Store) {}
   @Post()
   register(@Body() dto:Credentials) {
+    if(dto.password!==dto.password.trim()) throw new BadRequestException('新密码首尾不能有空格');
     const row=this.store.db.prepare("INSERT OR IGNORE INTO users(username,password,role) VALUES (?,?,'member')").run(dto.username,passwordHash(dto.password));
-    if(!row.changes) throw new ConflictException('该账号已存在');
+    if(!row.changes) throw new ConflictException('该账号已存在（账号不区分大小写）。请前往登录，或换一个账号注册。');
     return {username:dto.username};
   }
   @Get('me') @Header('Cache-Control','no-store')

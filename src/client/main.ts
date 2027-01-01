@@ -28,7 +28,12 @@ class Api {
     if(!r.ok) throw new Error(Array.isArray(data.message)?data.message.join('；'):data.message??'请求失败');
     return data;
   }
-  async refresh(){this.session.set(await this.send<Session>('users/me'));}
+  private refreshId=0;
+  async refresh(){
+    const id=++this.refreshId;
+    const session=await this.send<Session>('users/me');
+    if(id===this.refreshId) this.session.set(session);
+  }
 }
 
 @Component({selector:'museum-card',standalone:true,imports:[CommonModule,RouterLink],inputs:['entry'],template:`
@@ -243,21 +248,76 @@ class Personal {
 
 @Component({standalone:true,imports:[CommonModule,RouterLink],template:`
 <section class="wrap page account"><p class="overline">个人展馆</p><h1>{{register?'注册':'登录'}}</h1>
-<form (submit)="submit($event, username.value,password.value)">
-<label for="username">账号</label><input id="username" #username autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" required placeholder="3–24 位字母、数字或下划线">
-<label for="password">密码</label><input id="password" #password type="password" [attr.autocomplete]="register?'new-password':'current-password'" minlength="8" maxlength="72" required>
-<button class="button primary" [disabled]="busy">{{register?'创建账号':'登录'}}</button><p role="status" class="feedback" *ngIf="message">{{message}}</p>
-</form><p><a class="text-link" [routerLink]="register?'/login':'/register'">{{register?'已有账号？登录':'没有账号？注册'}}</a></p></section>`})
+<form (submit)="submit($event, username.value, password.value, confirmation.value)" novalidate>
+<label for="username">账号</label>
+<input id="username" name="username" #username autocomplete="username" autocapitalize="none" spellcheck="false" required
+  placeholder="3–24 位英文字母、数字或下划线" [value]="initialName">
+<label for="password">密码</label>
+<input id="password" name="password" #password [type]="visible?'text':'password'"
+  [attr.autocomplete]="register?'new-password':'current-password'" required placeholder="8–72 位，区分大小写"
+  (input)="hasSpaces=password.value!==password.value.trim()">
+<label for="confirm" [style.display]="register?null:'none'">确认密码</label>
+<input id="confirm" name="confirm" #confirmation [type]="visible?'text':'password'" autocomplete="new-password"
+  [style.display]="register?null:'none'" [disabled]="!register" placeholder="再次输入密码">
+<button type="button" class="plain" style="margin:12px 12px 12px 0" (click)="visible=!visible" [attr.aria-pressed]="visible">{{visible?'隐藏密码':'显示密码'}}</button>
+<p *ngIf="hasSpaces" class="feedback">{{register?'请去掉密码首尾的空格。':'密码首尾有空格，将按原样登录。'}}</p>
+<p role="alert" class="feedback" *ngIf="message">{{message}}</p>
+<button type="submit" class="button primary" [disabled]="busy">{{busy?'处理中…':register?'创建账号并登录':'登录'}}</button>
+</form>
+<p><a class="text-link" [routerLink]="register?'/login':'/register'" [state]="{accountName:username.value.trim()}" queryParamsHandling="preserve">{{register?'已有账号？前往登录':'没有账号？注册新账号'}}</a></p></section>`})
 class Account {
-  api=inject(Api); route=inject(ActivatedRoute); router=inject(Router); message=''; busy=false;
+  api=inject(Api);
+  route=inject(ActivatedRoute);
+  router=inject(Router);
   register=this.route.snapshot.routeConfig?.path==='register';
-  async submit(e:Event,username:string,password:string){e.preventDefault();if(this.busy)return;this.busy=true;try{
-    if(this.register) await this.api.send('users','POST',{username,password});
-    await this.api.send('sessions','POST',{username,password});
-    await this.api.refresh();
-    const next=this.route.snapshot.queryParamMap.get('next');
-    await this.router.navigateByUrl(next&&/^\/ethnic-groups\/\d+$/.test(next)?next:'/ethnic-groups');
-  }catch(e){this.message=(e as Error).message;}finally{this.busy=false;}}
+  initialName=typeof history.state?.accountName==='string' ? history.state.accountName : '';
+  message='';
+  visible=false;
+  busy=false;
+  hasSpaces=false;
+
+  async submit(event:Event, rawName:string, password:string, confirmation:string){
+    event.preventDefault();
+    if(this.busy) return;
+    const username=rawName.trim();
+    if(!/^[A-Za-z0-9_]{3,24}$/.test(username)){
+      this.message='账号请使用 3–24 位英文字母、数字或下划线。';
+      return;
+    }
+    if([...password].length<8 || [...password].length>72){
+      this.message='密码应为 8–72 位，请检查输入。';
+      return;
+    }
+    if(this.register && password!==password.trim()){
+      this.message='新密码首尾不能有空格，请修改后再注册。';
+      return;
+    }
+    if(this.register && password!==confirmation){
+      this.message='两次输入的密码不一致，请重新确认。';
+      return;
+    }
+    this.busy=true;
+    this.message='';
+    let created=false;
+    try {
+      if(this.register){
+        await this.api.send('users','POST',{username,password});
+        created=true;
+      }
+      const login=await this.api.send<{username:string}>('sessions','POST',{username,password});
+      await this.api.refresh();
+      if(this.api.session().user?.username!==login.username){
+        throw new Error('浏览器未保存本次登录状态，请允许本站使用 Cookie 后重新登录。');
+      }
+      const next=this.route.snapshot.queryParamMap.get('next');
+      await this.router.navigateByUrl(next&&/^\/ethnic-groups\/\d+$/.test(next)?next:'/ethnic-groups');
+    } catch(error){
+      const reason=error instanceof TypeError?'连接失败，请确认展馆服务正在运行。':(error as Error).message;
+      this.message=created?'账号已创建，无需再次注册。请前往登录。'+reason:reason;
+    } finally {
+      this.busy=false;
+    }
+  }
 }
 
 @Component({standalone:true,imports:[CommonModule,RouterLink],template:`

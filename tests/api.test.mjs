@@ -59,6 +59,16 @@ test('资源路由、DTO 验证、用户隔离、权限、审计和持久化', {
     await api('users',400,{method:'POST',body:{...creds,role:'admin'}});
     await api('users',201,{method:'POST',body:creds});
     await api('users',409,{method:'POST',body:creds});
+    const other={username:'  visitor_two  ',password:'Second_2027'};
+    await api('users',400,{method:'POST',body:{...other,password:other.password+' '}});
+    await api('users',201,{method:'POST',body:other});
+    await api('users',409,{method:'POST',body:{username:'VISITOR_TWO',password:'Different_2027'}});
+    const second=await login('visitor_two',other.password);
+    assert.equal((await api('users/me',200,{cookie:second})).data.user.username,'visitor_two');
+    await api('sessions/current',204,{method:'DELETE',cookie:second});
+    await api('sessions',401,{method:'POST',body:{...other,password:other.password+' '}});
+    const again=await login('  VISITOR_TWO  ',other.password);
+    assert.equal((await api('users/me',200,{cookie:again})).data.user.username,'visitor_two');
     const cookie=await login(creds.username,creds.password);
     assert.equal((await api('users/me',200,{cookie})).data.menu.length,5);
     assert.ok((await api('users/me',200,{cookie})).data.menu.some(item=>item.url==='/quiz'));
@@ -71,6 +81,7 @@ test('资源路由、DTO 验证、用户隔离、权限、审计和持久化', {
     await api('me/notes/'+id,204,{method:'PUT',cookie,body:{content:'我的新笔记'}});
     assert.equal((await api('ethnic-groups/'+id,200,{cookie})).data.note.content,'我的新笔记');
     assert.equal((await api('ethnic-groups/'+id,200)).data.note,null);
+    assert.equal((await api('ethnic-groups/'+id,200,{cookie:again})).data.note,null);
     const admin=await login('fixture_admin','ExampleOnly_101');
     assert.equal((await api('users/me',200,{cookie:admin})).data.menu.length,6);
     assert.ok((await api('users/me',200,{cookie:admin})).data.menu.some(item=>item.url==='/quiz'));
