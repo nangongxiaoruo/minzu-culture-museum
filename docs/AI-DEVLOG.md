@@ -56,3 +56,11 @@ AI 将原片复制到 [videos 目录](../videos/minzu-culture-museum-demo.mp4)�
 AI 用临时数据库复现了注册密码末尾有空格而登录时省略空格导致的 401，无法据此确定原账号的原因。修改 src/client/main.ts 和 src/server/main.ts，增加密码确认与显示、账号首尾空格处理、重名引导和登录身份复核。旧密码仍按原值验证。保留同名唯一约束，不覆盖用户记录。
 
 更新 tests/api.test.mjs、README.md、docs/TESTING.md 和两份开发记录。npm run build 和 npm test 通过。Edge 使用临时账号验证了错误提示、重新登录、页面刷新和第二个账号注册。在 375 像素宽度验证了注册后返回专题，模拟身份查询仍为游客时检查了提示。未使用原用户账号，也未修改实际数据库。可用 git log --oneline --grep=P12 查找提交。
+
+## 2027-01-01 讲解视频在线播放
+
+**[P13](PROMPTS.md#p13) · 用户要求保留 Git LFS 原片并提供在线入口。**
+
+用户在 B 站完成登录。AI 使用仓库原片投稿，从创作中心核对稿件号，并将 [B 站播放页](https://www.bilibili.com/video/BV1ju2azJE6x/) 与原片入口放在 README.md 顶部。同步维护 docs/PROMPTS.md 和 docs/AI-DEVLOG.md。
+
+投稿页确认投递成功，公开播放取决于平台审核。原片 SHA-256 与 P11 的 Git LFS 对象一致。仅更新文档，未重跑应用测试。可通过 git log --oneline --grep=P13 查询提交。

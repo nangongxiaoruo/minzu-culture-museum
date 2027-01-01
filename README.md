@@ -1,14 +1,14 @@
 # 万象同源 · 民族文化数字展馆
 
+**项目讲解视频**　[▶ B 站在线观看](https://www.bilibili.com/video/BV1ju2azJE6x/) · [下载 MP4 原片（131.4 MiB）](videos/minzu-culture-museum-demo.mp4) · [视频目录](videos/)
+
+在 GitHub 视频文件页点击 **Download raw file** 可下载原片。若本地克隆后 MP4 只有几行文本，请安装 [Git LFS](https://git-lfs.com/)，在仓库根目录执行 `git lfs install` 和 `git lfs pull`。
+
 Web 课程期末全栈项目。游客可以查找民族索引和文化专题。注册用户可以收藏条目、为每个条目记录一则私人笔记。管理员可以修改专题并查看审计日志。数据库包含 56 个民族条目，每条均有独立的文化专题。索引页默认显示全部 56 个。
 
 游客可以从主菜单进入「猜民族」（`/quiz`）。每轮从带图片的民族条目中抽取 10 道四选一题，作答后可以查看图片来源、对应专题和本轮成绩。
 
 首页「节庆现场」会循环播放本地文化短片，可暂停或手动切换。相关民族详情页可单独播放视频。短片、图片来源及授权见 public/assets/CREDITS.md。
-
-**项目讲解视频**　[查看或下载 MP4（131.4 MiB）](videos/minzu-culture-museum-demo.mp4) · [视频目录](videos/)
-
-在 GitHub 文件页点击 **Download raw file** 即可下载原片。本地克隆后若只看到几行文本，请安装 [Git LFS](https://git-lfs.com/)，在仓库根目录执行 `git lfs install` 和 `git lfs pull`。观看讲解无需启动展馆。
 
 ## 开发与协作
 
